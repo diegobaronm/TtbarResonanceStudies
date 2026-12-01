@@ -7,4 +7,4 @@ set mhh REPLACE_MASS
 set coupteven REPLACE_COUPLING
 set ceffe REPLACE_COUPLING
 set iseed REPLACESEED
-set nevents 25000
+set nevents 10000

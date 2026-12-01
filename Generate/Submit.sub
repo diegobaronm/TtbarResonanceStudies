@@ -5,10 +5,11 @@ getenv = true
 plusone = $(Process) + 1
 ProcessPlusOne = $INT(plusone,%d)
 
-request_memory = 16GB
-request_cpus = 8
+request_memory = 8GB
+request_cpus = 2
+request_disk = 20GB
 
-log_dir = /home/dbaronmo/SBI_Ttbar/MCJobLogs/
+log_dir = /home/hughesa/dip_hunting/MCJobLogs/
 
 log = $(log_dir)/ttbar_resonance_$(ProcessPlusOne).log
 output = $(log_dir)/ttbar_resonance_$(ProcessPlusOne).out
@@ -20,4 +21,4 @@ transfer_input_files = executable.sh
 should_transfer_files = Yes
 when_to_transfer_output = ON_EXIT
 
-queue 20
+queue 1

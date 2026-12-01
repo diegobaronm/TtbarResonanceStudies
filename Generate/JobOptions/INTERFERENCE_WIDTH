@@ -8,4 +8,4 @@ set coupteven REPLACE_COUPLING
 set ceffe REPLACE_COUPLING
 set whh 285 # The width for these parameters (0.7, 950), calculated from the formula, is 22.0 GeV. This corresponds to ~2.3% of the mass.
 set iseed REPLACESEED
-set nevents 25000
+set nevents 10000

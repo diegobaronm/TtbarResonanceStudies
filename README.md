@@ -1,4 +1,4 @@
-# Ttbar resonance
+# # Ttbar resonance
 This repository contains the code needed to generate events for the ttbar/heavy-higgs interference.
 These events are used to train algorithms that regress the parameters governing the BSM models.
 
@@ -119,28 +119,34 @@ Generation scripts are in `Generate/`.
 cd Generate
 ```
 
-### Step 2.2: Submit one job manually
+### Step 2.2: Change path variables
+
+In `Generate/executable.sh`, change `BASE_PATH` and `OUTPUT_DATADIR` and in `Generate/Submit.sub`, change `log_dir` to the correct directory paths.
+
+### Step 2.3: Submit one job manually
 
 ```bash
-condor_submit -append "ARGS=Signal_c1p5_m600 SIGNAL 1.5 600" Submit.sub
+condor_submit -append "ARGS=Signal_c1p5_m600 SIGNAL 1.5 600 0" Submit.sub
 ```
 
 `ARGS` format:
 
 ```text
-<tag> <PROCESS> <COUPLING> <MASS>
+<tag> <PROCESS> <COUPLING> <MASS> <DETECTOR>
 ```
 
 - `PROCESS`: `SIGNAL` or `INTERFERENCE`
 - `tag` convention: `Signal_cXpY_mZZZ` (example: `Signal_c1p5_m600`)
+- `DETECTOR`: `0` for parton-level, `1` for dector-level (requires **Step 2.0**)
 
-### Step 2.3: Submit a grid of jobs (recommended)
+### Step 2.4: Submit a grid of jobs (recommended)
 
 Edit arrays in `Generate/submit_condor_jobs.sh`:
 
 - `PROCESSES`
 - `COUPLINGS`
 - `MASSES`
+- `DETECTOR`
 
 Then submit all combinations:
 
@@ -148,7 +154,7 @@ Then submit all combinations:
 bash submit_condor_jobs.sh
 ```
 
-### Step 2.4: Check outputs
+### Step 2.5: Check outputs
 
 - Condor logs are configured in `Submit.sub` (`log`, `output`, `error`).
 - Generated LHE files are written by `executable.sh` under your configured MadGraph output path, grouped by tag.
@@ -212,4 +218,3 @@ Notes:
 
 Original generation notes are also available here:
 [MadGraph generation note](https://www.notion.so/MadGraph-generation-286570f8119b80c4a6a8d9cec861f13c?source=copy_link)
-
