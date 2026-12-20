@@ -1,0 +1,31 @@
+# Pinned environment for detector-level generation (MadGraph + Pythia8 + Delphes).
+# Install with ./InstallDetectorSim.sh, which also builds the MadGraph tools.
+#
+# - pythia8 8.312 (*_307 build): newest conda-forge Pythia built with HepMC2,
+#   which MG5aMC_PY8_interface requires. 8.318 does not work.
+# - root 6.40.04: Delphes and analysis_app are compiled against it.
+# - gcc 15: ROOT 6.40 is a C++20 build; gcc < 13 lacks headers its interpreter needs.
+name: mc_gen
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pythia8=8.312=*_307
+  - hepmc2=2.06.11
+  - root=6.40.04
+  - compilers=2.0.0
+  - gcc=15.3.0
+  - gxx=15.3.0
+  - gfortran=15.3.0
+  - make=4.4.1
+  - cmake=4.2.3
+  - git
+  - rsync
+  - bc
+  - wget
+  - six=1.17.0
+  - numpy=1.26.4
+  - h5py=3.16.0
+  - uproot=5.7.9
+  - tqdm=4.70.2
