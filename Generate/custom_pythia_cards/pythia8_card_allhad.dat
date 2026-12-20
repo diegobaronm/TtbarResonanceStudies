@@ -7,7 +7,8 @@
 ! General parameters 
 ! ==================
 !
-Main:numberOfEvents      = -1
+! 0 = all events in the LHE file (Pythia >= 8.311 rejects -1)
+Main:numberOfEvents      = 0
 !
 ! -------------------------------------------------------------------
 ! Specify the HEPMC output of the Pythia8 shower. You can set it to:

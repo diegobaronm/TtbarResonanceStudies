@@ -4682,7 +4682,8 @@ You can follow PY8 run with the following command (in a separate terminal):
                 lhe_file = lhe_parser.EventFile(pjoin(self.me_dir,'Events',
                                                     self.run_name,PY8_Card.subruns[0]['Beams:LHEF']))
                 n_available_events = len(lhe_file)
-                if PY8_Card['Main:numberOfEvents']==-1:
+                # Treat 0 like -1 ("all events"): Pythia >= 8.311 rejects -1.
+                if PY8_Card['Main:numberOfEvents'] in [-1, 0]:
                     n_events = n_available_events
                 else:
                     n_events = PY8_Card['Main:numberOfEvents']
